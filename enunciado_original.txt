@@ -1,0 +1,17 @@
+Sistema de gestión de turnos bancarios (Grupo 1)
+Un banco desea implementar un sistema para la gestión de turnos de atención presencial. A cada cliente que llega se le asigna un número de ticket consecutivo junto con un tipo de atención, que puede ser uno de los siguientes:
+Ticket General: utilizado por la mayoría de los clientes. Debe atenderse por orden de llegada.
+Ticket Preferencial: asignado a personas con discapacidad, embarazadas o adultos mayores. Estos deben ser atendidos antes que cualquier otro tipo de ticket, sin importar el orden de llegada.
+Ticket de Cambio de Moneda: este servicio especializado se atiende luego de cada dos tickets generales atendidos.
+
+
+Requisitos funcionales:
+
+Registrar la llegada de un cliente, generando automáticamente su número de ticket y registrando el tipo de atención solicitado.
+Determinar cuál es el próximo ticket a ser atendido, respetando las siguientes reglas:
+Siempre se atiende primero un ticket preferencial si hay alguno en espera.
+Por cada dos tickets generales atendidos, debe atenderse un ticket de cambio de moneda (si hay disponible).
+En ausencia de preferenciales y cambio de moneda, se continúa con los tickets generales.
+
+Mostrar el estado actual de la fila de espera, indicando el número de ticket y tipo de atención de cada uno, en el orden de llegada.
+Eliminar un ticket específico del sistema, en caso de que el cliente decida retirarse antes de ser atendido (indicando el número de ticket).

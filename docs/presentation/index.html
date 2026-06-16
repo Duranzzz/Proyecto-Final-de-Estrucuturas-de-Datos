@@ -1,0 +1,1513 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Gestión de Turnos Bancarios — Presentación</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        /* ========== RESET & BASE ========== */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0a0a1a;
+            color: #e2e8f0;
+            overflow: hidden;
+            height: 100vh;
+            width: 100vw;
+        }
+
+        /* ========== ANIMATED BACKGROUND ========== */
+        .bg-gradient {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: linear-gradient(-45deg, #0a0a2e, #1a0533, #0d1b2a, #162447);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            z-index: -2;
+        }
+
+        .bg-particles {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(99, 102, 241, 0.08);
+            animation: float 20s infinite;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); opacity: 0.3; }
+            50% { transform: translateY(-100px) rotate(180deg); opacity: 0.8; }
+        }
+
+        /* ========== SLIDE CONTAINER ========== */
+        .slides-container {
+            width: 100vw;
+            height: 100vh;
+            position: relative;
+        }
+
+        .slide {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 60px 80px;
+            opacity: 0;
+            transform: translateX(60px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+            pointer-events: none;
+            overflow-y: auto;
+        }
+
+        .slide.active {
+            opacity: 1;
+            transform: translateX(0);
+            pointer-events: auto;
+        }
+
+        .slide.exit-left {
+            opacity: 0;
+            transform: translateX(-60px);
+        }
+
+        /* ========== TYPOGRAPHY ========== */
+        .slide-title {
+            font-size: 2.6em;
+            font-weight: 900;
+            background: linear-gradient(135deg, #00D4FF, #8B5CF6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 30px;
+            text-align: center;
+            line-height: 1.2;
+        }
+
+        .slide-subtitle {
+            font-size: 1.3em;
+            color: #94a3b8;
+            font-weight: 300;
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        .slide-text {
+            font-size: 1.1em;
+            line-height: 1.8;
+            color: #cbd5e1;
+            max-width: 900px;
+            text-align: center;
+        }
+
+        .highlight { color: #00D4FF; font-weight: 600; }
+        .highlight-green { color: #10B981; font-weight: 600; }
+        .highlight-orange { color: #F59E0B; font-weight: 600; }
+        .highlight-red { color: #EF4444; font-weight: 600; }
+        .highlight-violet { color: #8B5CF6; font-weight: 600; }
+
+        /* ========== GLASSMORPHISM CARDS ========== */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 30px;
+            margin: 10px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .glass-card h3 {
+            font-size: 1.2em;
+            margin-bottom: 12px;
+            color: #00D4FF;
+        }
+
+        .glass-card p, .glass-card li {
+            font-size: 0.95em;
+            color: #94a3b8;
+            line-height: 1.7;
+        }
+
+        /* ========== CARDS GRID ========== */
+        .cards-row {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+            max-width: 1100px;
+        }
+
+        .cards-row .glass-card { flex: 1; min-width: 250px; max-width: 340px; }
+
+        /* ========== TABLE ========== */
+        .styled-table {
+            border-collapse: collapse;
+            width: 100%;
+            max-width: 900px;
+            margin: 20px auto;
+            font-size: 0.95em;
+        }
+
+        .styled-table th {
+            background: rgba(139, 92, 246, 0.3);
+            color: #e2e8f0;
+            padding: 14px 20px;
+            text-align: left;
+            font-weight: 600;
+            border-bottom: 2px solid rgba(139, 92, 246, 0.5);
+        }
+
+        .styled-table td {
+            padding: 12px 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            color: #cbd5e1;
+        }
+
+        .styled-table tr { transition: background 0.3s ease; }
+        .styled-table tr:hover { background: rgba(255, 255, 255, 0.04); }
+
+        .styled-table .winner { color: #10B981; font-weight: 700; }
+        .styled-table .loser { color: #94a3b8; }
+
+        /* ========== CODE BLOCKS ========== */
+        .code-block {
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            padding: 20px 24px;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.85em;
+            color: #e2e8f0;
+            max-width: 700px;
+            text-align: left;
+            overflow-x: auto;
+            line-height: 1.7;
+        }
+
+        .code-keyword { color: #C678DD; }
+        .code-type { color: #E5C07B; }
+        .code-string { color: #98C379; }
+        .code-comment { color: #5C6370; font-style: italic; }
+        .code-method { color: #61AFEF; }
+
+        /* ========== NODE ANIMATION ========== */
+        .node-container {
+            display: flex;
+            align-items: center;
+            gap: 0;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin: 20px 0;
+        }
+
+        .node-box {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background: rgba(0, 212, 255, 0.1);
+            border: 2px solid rgba(0, 212, 255, 0.4);
+            border-radius: 12px;
+            padding: 12px 18px;
+            min-width: 80px;
+            transition: all 0.5s ease;
+            position: relative;
+        }
+
+        .node-box.preferencial { 
+            border-color: rgba(239, 68, 68, 0.6); 
+            background: rgba(239, 68, 68, 0.1); 
+        }
+        .node-box.moneda { 
+            border-color: rgba(245, 158, 11, 0.6); 
+            background: rgba(245, 158, 11, 0.1); 
+        }
+        .node-box.general { 
+            border-color: rgba(16, 185, 129, 0.6); 
+            background: rgba(16, 185, 129, 0.1); 
+        }
+
+        .node-box .node-num {
+            font-size: 1.4em;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .node-box .node-type {
+            font-size: 0.7em;
+            color: #94a3b8;
+            margin-top: 4px;
+        }
+
+        .node-arrow {
+            font-size: 1.5em;
+            color: #475569;
+            margin: 0 4px;
+            font-weight: 300;
+        }
+
+        .node-null {
+            color: #475569;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.9em;
+        }
+
+        .node-box.new-node {
+            animation: nodeAppear 0.8s ease forwards;
+        }
+
+        .node-box.removing {
+            animation: nodeRemove 0.8s ease forwards;
+        }
+
+        .node-box.scanning {
+            animation: nodeScan 0.6s ease;
+            box-shadow: 0 0 20px rgba(0, 212, 255, 0.5);
+        }
+
+        @keyframes nodeAppear {
+            from { opacity: 0; transform: translateY(30px) scale(0.5); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        @keyframes nodeRemove {
+            to { opacity: 0; transform: translateY(-30px) scale(0.5); }
+        }
+
+        @keyframes nodeScan {
+            0% { box-shadow: 0 0 0 rgba(0, 212, 255, 0); }
+            50% { box-shadow: 0 0 25px rgba(0, 212, 255, 0.6); }
+            100% { box-shadow: 0 0 0 rgba(0, 212, 255, 0); }
+        }
+
+        /* ========== ANIMATION CONTROLS ========== */
+        .anim-btn {
+            background: linear-gradient(135deg, #8B5CF6, #6D28D9);
+            border: none;
+            color: white;
+            padding: 10px 24px;
+            border-radius: 10px;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.9em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 5px;
+        }
+
+        .anim-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(139, 92, 246, 0.4);
+        }
+
+        .anim-btn.green { background: linear-gradient(135deg, #10B981, #059669); }
+        .anim-btn.green:hover { box-shadow: 0 8px 25px rgba(16, 185, 129, 0.4); }
+        .anim-btn.orange { background: linear-gradient(135deg, #F59E0B, #D97706); }
+        .anim-btn.red { background: linear-gradient(135deg, #EF4444, #DC2626); }
+
+        .step-indicator {
+            font-size: 0.85em;
+            color: #64748b;
+            margin-top: 12px;
+            min-height: 24px;
+            text-align: center;
+            max-width: 700px;
+            line-height: 1.5;
+        }
+
+        /* ========== FLOW DIAGRAM ========== */
+        .flow-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            margin: 15px 0;
+        }
+
+        .flow-box {
+            padding: 12px 24px;
+            border-radius: 12px;
+            font-size: 0.85em;
+            font-weight: 600;
+            text-align: center;
+            transition: all 0.5s ease;
+            opacity: 0.4;
+            min-width: 280px;
+        }
+
+        .flow-box.active-step {
+            opacity: 1;
+            transform: scale(1.05);
+            box-shadow: 0 0 30px rgba(0, 212, 255, 0.3);
+        }
+
+        .flow-box.decision {
+            background: rgba(139, 92, 246, 0.2);
+            border: 2px solid rgba(139, 92, 246, 0.5);
+            clip-path: polygon(15% 0%, 85% 0%, 100% 50%, 85% 100%, 15% 100%, 0% 50%);
+            padding: 16px 40px;
+        }
+
+        .flow-box.action-pref {
+            background: rgba(239, 68, 68, 0.15);
+            border: 2px solid rgba(239, 68, 68, 0.5);
+        }
+
+        .flow-box.action-general {
+            background: rgba(16, 185, 129, 0.15);
+            border: 2px solid rgba(16, 185, 129, 0.5);
+        }
+
+        .flow-box.action-moneda {
+            background: rgba(245, 158, 11, 0.15);
+            border: 2px solid rgba(245, 158, 11, 0.5);
+        }
+
+        .flow-arrow {
+            color: #475569;
+            font-size: 1.2em;
+        }
+
+        /* ========== LAYER DIAGRAM ========== */
+        .layer-diagram {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            width: 100%;
+            max-width: 700px;
+        }
+
+        .layer-row {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+        }
+
+        .layer-box {
+            padding: 16px 20px;
+            border-radius: 12px;
+            text-align: center;
+            font-weight: 600;
+            font-size: 0.9em;
+            transition: all 0.5s ease;
+            min-width: 140px;
+        }
+
+        .layer-label {
+            font-size: 0.75em;
+            color: #64748b;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 8px;
+        }
+
+        .layer-presentation { background: rgba(33, 150, 243, 0.15); border: 1px solid rgba(33, 150, 243, 0.4); color: #64B5F6; }
+        .layer-logic { background: rgba(230, 81, 0, 0.15); border: 1px solid rgba(230, 81, 0, 0.4); color: #FF9800; }
+        .layer-model { background: rgba(46, 125, 50, 0.15); border: 1px solid rgba(46, 125, 50, 0.4); color: #66BB6A; }
+
+        .layer-connector {
+            text-align: center;
+            color: #475569;
+            font-size: 1.3em;
+        }
+
+        /* ========== SWING SCREENSHOT ========== */
+        .screenshot-container {
+            max-width: 650px;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+        }
+
+        .screenshot-container img {
+            width: 100%;
+            display: block;
+        }
+
+        /* ========== NAVIGATION ========== */
+        .nav-controls {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            z-index: 100;
+        }
+
+        .nav-btn {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            background: rgba(255, 255, 255, 0.06);
+            backdrop-filter: blur(10px);
+            color: #e2e8f0;
+            font-size: 1.2em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .nav-btn:hover {
+            background: rgba(139, 92, 246, 0.3);
+            border-color: rgba(139, 92, 246, 0.5);
+        }
+
+        .slide-counter {
+            font-size: 0.85em;
+            color: #64748b;
+            font-family: 'Fira Code', monospace;
+            min-width: 60px;
+            text-align: center;
+        }
+
+        /* ========== PROGRESS BAR ========== */
+        .progress-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #00D4FF, #8B5CF6);
+            transition: width 0.5s ease;
+            z-index: 100;
+        }
+
+        /* ========== ENTRY ANIMATIONS ========== */
+        .animate-in {
+            opacity: 0;
+            transform: translateY(25px);
+        }
+
+        .slide.active .animate-in {
+            animation: fadeSlideUp 0.7s ease forwards;
+        }
+
+        .slide.active .animate-in:nth-child(1) { animation-delay: 0.1s; }
+        .slide.active .animate-in:nth-child(2) { animation-delay: 0.25s; }
+        .slide.active .animate-in:nth-child(3) { animation-delay: 0.4s; }
+        .slide.active .animate-in:nth-child(4) { animation-delay: 0.55s; }
+        .slide.active .animate-in:nth-child(5) { animation-delay: 0.7s; }
+        .slide.active .animate-in:nth-child(6) { animation-delay: 0.85s; }
+
+        @keyframes fadeSlideUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ========== COVER SPECIAL ========== */
+        .cover-title {
+            font-size: 3.2em;
+            font-weight: 900;
+            background: linear-gradient(135deg, #00D4FF 0%, #8B5CF6 50%, #EC4899 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-align: center;
+            line-height: 1.15;
+            margin-bottom: 15px;
+        }
+
+        .cover-line {
+            width: 80px;
+            height: 3px;
+            background: linear-gradient(90deg, #00D4FF, #8B5CF6);
+            border-radius: 2px;
+            margin: 20px auto;
+        }
+
+        .member-list {
+            list-style: none;
+            text-align: center;
+        }
+
+        .member-list li {
+            font-size: 1em;
+            color: #94a3b8;
+            padding: 6px 0;
+        }
+
+        .member-list .leader {
+            color: #00D4FF;
+            font-weight: 600;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 6px;
+            font-size: 0.7em;
+            font-weight: 600;
+            margin-left: 8px;
+            vertical-align: middle;
+        }
+
+        .badge-leader { background: rgba(0, 212, 255, 0.15); color: #00D4FF; border: 1px solid rgba(0, 212, 255, 0.3); }
+
+        /* ========== TICKET VISUAL ========== */
+        .ticket-visual {
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin: 20px 0;
+        }
+
+        .ticket-card {
+            text-align: center;
+            padding: 24px 30px;
+            border-radius: 16px;
+            min-width: 180px;
+            transition: transform 0.3s ease;
+        }
+
+        .ticket-card:hover { transform: translateY(-6px); }
+
+        .ticket-card.t-general {
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+        }
+        .ticket-card.t-preferencial {
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+        }
+        .ticket-card.t-moneda {
+            background: rgba(245, 158, 11, 0.1);
+            border: 1px solid rgba(245, 158, 11, 0.3);
+        }
+
+        .ticket-card .ticket-icon { font-size: 2.5em; margin-bottom: 10px; }
+        .ticket-card .ticket-name { font-weight: 700; font-size: 1em; }
+        .ticket-card .ticket-desc { font-size: 0.8em; color: #64748b; margin-top: 6px; }
+
+        /* ========== SPLIT LAYOUT ========== */
+        .split-layout {
+            display: flex;
+            gap: 40px;
+            align-items: flex-start;
+            max-width: 1000px;
+            width: 100%;
+        }
+
+        .split-layout > div { flex: 1; }
+
+        /* ========== CLOSING SLIDE ========== */
+        .closing-icon {
+            font-size: 4em;
+            margin-bottom: 20px;
+        }
+
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 768px) {
+            .slide { padding: 40px 30px; }
+            .cover-title { font-size: 2em; }
+            .slide-title { font-size: 1.8em; }
+            .cards-row { flex-direction: column; align-items: center; }
+            .split-layout { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-gradient"></div>
+    <div class="bg-particles" id="particles"></div>
+    <div class="progress-bar" id="progressBar"></div>
+
+    <div class="slides-container">
+
+        <!-- ==================== SLIDE 1: PORTADA ==================== -->
+        <section class="slide active" data-index="0">
+            <div class="animate-in cover-title">Sistema de Gestión de<br>Turnos Bancarios</div>
+            <div class="animate-in cover-line"></div>
+            <div class="animate-in slide-subtitle">Estructura de Datos — Examen Final</div>
+            <ul class="animate-in member-list">
+                <li class="leader">Oliva Blanco Jesús Benjamín <span class="badge badge-leader">LÍDER</span></li>
+                <li>Arnez Pocomani Marcos</li>
+                <li>Cartagena Ajuacho Josué Rinaldi</li>
+                <li>Durán Cuenca Leonardo</li>
+            </ul>
+        </section>
+
+        <!-- ==================== SLIDE 2: EL PROBLEMA ==================== -->
+        <section class="slide" data-index="1">
+            <div class="animate-in slide-title">El Problema</div>
+            <p class="animate-in slide-text" style="margin-bottom: 30px;">
+                Un banco necesita un sistema para gestionar los <span class="highlight">turnos de atención presencial</span>.
+                A cada cliente se le asigna un número de ticket consecutivo junto con un tipo de atención.
+            </p>
+            <div class="animate-in ticket-visual">
+                <div class="ticket-card t-general">
+                    <div class="ticket-icon">🟢</div>
+                    <div class="ticket-name highlight-green">General</div>
+                    <div class="ticket-desc">Mayoría de clientes.<br>Orden de llegada (FIFO).</div>
+                </div>
+                <div class="ticket-card t-preferencial">
+                    <div class="ticket-icon">🔴</div>
+                    <div class="ticket-name highlight-red">Preferencial</div>
+                    <div class="ticket-desc">Discapacidad, embarazo,<br>adulto mayor. Prioridad absoluta.</div>
+                </div>
+                <div class="ticket-card t-moneda">
+                    <div class="ticket-icon">🟡</div>
+                    <div class="ticket-name highlight-orange">Cambio de Moneda</div>
+                    <div class="ticket-desc">Servicio especializado.<br>Se atiende cada 2 generales.</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== SLIDE 3: REQUISITOS ==================== -->
+        <section class="slide" data-index="2">
+            <div class="animate-in slide-title">Requisitos Funcionales</div>
+            <div class="animate-in cards-row">
+                <div class="glass-card">
+                    <h3>📝 Registrar</h3>
+                    <p>Generar automáticamente un número de ticket consecutivo y registrar el tipo de atención solicitado.</p>
+                </div>
+                <div class="glass-card">
+                    <h3>📢 Atender</h3>
+                    <p>Determinar el próximo ticket respetando las reglas de prioridad (preferencial → rotación moneda → general).</p>
+                </div>
+            </div>
+            <div class="animate-in cards-row" style="margin-top: 0;">
+                <div class="glass-card">
+                    <h3>👁️ Mostrar</h3>
+                    <p>Visualizar el estado de la fila indicando número y tipo de cada ticket en orden de llegada.</p>
+                </div>
+                <div class="glass-card">
+                    <h3>🗑️ Eliminar</h3>
+                    <p>Remover un ticket específico si el cliente decide retirarse antes de ser atendido.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== SLIDE 4: ARQUITECTURA ==================== -->
+        <section class="slide" data-index="3">
+            <div class="animate-in slide-title">Arquitectura en 3 Capas</div>
+            <div class="animate-in layer-diagram">
+                <div class="layer-label" style="text-align:center;">PRESENTACIÓN</div>
+                <div class="layer-row">
+                    <div class="layer-box layer-presentation">Main.java</div>
+                    <div class="layer-box layer-presentation">VentanaBancaria.java</div>
+                </div>
+                <div class="layer-connector">▼</div>
+                <div class="layer-label" style="text-align:center;">LÓGICA DE NEGOCIO</div>
+                <div class="layer-row">
+                    <div class="layer-box layer-logic">SistemaBancario.java</div>
+                    <div class="layer-box layer-logic">ColaLista.java</div>
+                </div>
+                <div class="layer-connector">▼</div>
+                <div class="layer-label" style="text-align:center;">MODELO DE DATOS</div>
+                <div class="layer-row">
+                    <div class="layer-box layer-model">Ticket.java</div>
+                    <div class="layer-box layer-model">Node.java</div>
+                </div>
+            </div>
+            <p class="animate-in slide-text" style="margin-top: 20px; font-size: 0.9em;">
+                Cada capa solo depende de la capa inferior. La presentación es <span class="highlight">opcional</span>: el sistema funciona 100% en consola.
+            </p>
+        </section>
+
+        <!-- ==================== SLIDE 5: CLASE TICKET ==================== -->
+        <section class="slide" data-index="4">
+            <div class="animate-in slide-title">Clase Ticket</div>
+            <p class="animate-in slide-subtitle" style="font-size:1em; margin-bottom:25px;">Modelo de datos puro — Contiene solo la información del turno</p>
+            <div class="animate-in code-block">
+                <span class="code-keyword">public class</span> <span class="code-type">Ticket</span> {<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">private int</span> <span class="code-method">numero</span>;&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-comment">// Identificador único y secuencial</span><br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">private</span> <span class="code-type">String</span> <span class="code-method">tipo</span>;&nbsp;&nbsp;<span class="code-comment">// "GENERAL", "PREFERENCIAL", "MONEDA"</span><br>
+                <br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-comment">// Constructor, getters y setters</span><br>
+                }
+            </div>
+            <div class="animate-in cards-row" style="margin-top: 25px;">
+                <div class="glass-card" style="max-width:400px;">
+                    <h3>🔢 numero</h3>
+                    <p>Se asigna secuencialmente (1, 2, 3...). Nunca retrocede. Sirve como marca temporal del orden de llegada.</p>
+                </div>
+                <div class="glass-card" style="max-width:400px;">
+                    <h3>🏷️ tipo</h3>
+                    <p>Determina a cuál de las 3 colas irá el ticket y bajo qué regla de prioridad será atendido.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== SLIDE 6: CLASE NODE ==================== -->
+        <section class="slide" data-index="5">
+            <div class="animate-in slide-title">Clase Node</div>
+            <p class="animate-in slide-subtitle" style="font-size:1em; margin-bottom:25px;">Contenedor estructural — Enlaza un Ticket con el siguiente nodo</p>
+            <div class="animate-in code-block">
+                <span class="code-keyword">public class</span> <span class="code-type">Node</span> {<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">private</span> <span class="code-type">Node</span> <span class="code-method">next</span>;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-comment">// Puntero al siguiente nodo</span><br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">private</span> <span class="code-type">Ticket</span> <span class="code-method">ticket</span>;&nbsp;<span class="code-comment">// Dato almacenado</span><br>
+                }
+            </div>
+            <div class="animate-in glass-card" style="max-width:700px; margin-top:25px; border-color: rgba(245, 158, 11, 0.3);">
+                <h3 style="color:#F59E0B;">⚠️ ¿Por qué separar Ticket de Node?</h3>
+                <p>Si <strong>Ticket</strong> tuviera el puntero <code>next</code> dentro de sí mismo, estaría atado permanentemente a la estructura de lista enlazada. Al separarlos, <strong>Ticket es reutilizable</strong>: podría almacenarse en una pila, un árbol, un HashMap o cualquier otra estructura futura sin modificar su definición.</p>
+            </div>
+            <div class="animate-in node-container" style="margin-top: 25px;">
+                <div class="node-box general" style="flex-direction:row; gap:10px; min-width: auto; padding: 10px 14px;">
+                    <span style="font-size:0.7em; color:#64748b;">Node:</span>
+                    <span style="font-size:0.85em; font-weight:600;">Ticket #1</span>
+                </div>
+                <span class="node-arrow">→</span>
+                <div class="node-box general" style="flex-direction:row; gap:10px; min-width: auto; padding: 10px 14px;">
+                    <span style="font-size:0.7em; color:#64748b;">Node:</span>
+                    <span style="font-size:0.85em; font-weight:600;">Ticket #2</span>
+                </div>
+                <span class="node-arrow">→</span>
+                <div class="node-box general" style="flex-direction:row; gap:10px; min-width: auto; padding: 10px 14px;">
+                    <span style="font-size:0.7em; color:#64748b;">Node:</span>
+                    <span style="font-size:0.85em; font-weight:600;">Ticket #3</span>
+                </div>
+                <span class="node-arrow">→</span>
+                <span class="node-null">null</span>
+            </div>
+        </section>
+
+        <!-- ==================== SLIDE 7: COLALISTA INTRO ==================== -->
+        <section class="slide" data-index="6">
+            <div class="animate-in slide-title">Clase ColaLista</div>
+            <p class="animate-in slide-subtitle" style="font-size:1em; margin-bottom:20px;">Estructura de datos personalizada — Cola con capacidades de Lista</p>
+            <div class="animate-in code-block" style="margin-bottom:20px;">
+                <span class="code-keyword">public class</span> <span class="code-type">ColaLista</span> {<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-type">Node</span> <span class="code-method">first</span>;&nbsp;&nbsp;<span class="code-comment">// Puntero al primer nodo (frente de la cola)</span><br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-type">Node</span> <span class="code-method">last</span>;&nbsp;&nbsp;&nbsp;<span class="code-comment">// Puntero al último nodo (final de la cola)</span><br>
+                }
+            </div>
+            <div class="animate-in glass-card" style="max-width:700px; border-color: rgba(139, 92, 246, 0.3);">
+                <h3 style="color:#8B5CF6;">💡 ¿Por qué "ColaLista" y no solo "Cola"?</h3>
+                <p>Una <strong>cola pura</strong> solo permite <code>encolar</code> y <code>desencolar</code> (FIFO). Pero nuestro sistema necesita también <strong>recorrer</strong> todos los elementos (mostrar), <strong>buscar</strong> un ticket específico (obtener) y <strong>eliminar</strong> un nodo arbitrario (remover). Estas son operaciones de <strong>lista enlazada</strong>, no de cola.</p>
+                <p style="margin-top: 10px;">El nombre <strong>ColaLista</strong> reconoce esta dualidad: opera como cola en su uso principal, pero tiene capacidades de lista enlazada para las operaciones complementarias.</p>
+            </div>
+            <div class="animate-in" style="margin-top: 15px;">
+                <p class="slide-text" style="font-size: 0.85em;">Métodos: <span class="highlight">encolar()</span> · <span class="highlight">desencolar()</span> · <span class="highlight">obtener()</span> · <span class="highlight">remover()</span> · <span class="highlight">estaVacio()</span></p>
+            </div>
+        </section>
+
+        <!-- ==================== SLIDE 8: ENCOLAR ==================== -->
+        <section class="slide" data-index="7">
+            <div class="animate-in slide-title">ColaLista.encolar()</div>
+            <p class="animate-in slide-subtitle" style="font-size:0.95em; margin-bottom: 10px;">Inserta un nuevo ticket al <span class="highlight">final</span> de la cola — Complejidad: <span class="highlight-green">O(1)</span></p>
+            <div class="animate-in" id="encolar-demo">
+                <div class="node-container" id="encolar-nodes">
+                    <div style="font-size:0.75em; color:#64748b; margin-right:6px;">first →</div>
+                    <div class="node-box general"><span class="node-num">1</span><span class="node-type">GEN</span></div>
+                    <span class="node-arrow">→</span>
+                    <div class="node-box preferencial"><span class="node-num">2</span><span class="node-type">PREF</span></div>
+                    <span class="node-arrow">→</span>
+                    <div class="node-box moneda"><span class="node-num">3</span><span class="node-type">MON</span></div>
+                    <span class="node-arrow" id="encolar-last-arrow">→</span>
+                    <span class="node-null" id="encolar-null">null</span>
+                    <div style="font-size:0.75em; color:#64748b; margin-left:6px;">← last</div>
+                </div>
+            </div>
+            <div class="animate-in">
+                <button class="anim-btn green" onclick="animateEncolar()">▶ Encolar Ticket #4 (GENERAL)</button>
+                <button class="anim-btn" onclick="resetEncolar()">↺ Reiniciar</button>
+            </div>
+            <div class="animate-in step-indicator" id="encolar-step">Presiona el botón para ver la animación</div>
+            <div class="animate-in code-block" style="margin-top: 15px; font-size: 0.8em;">
+                <span class="code-keyword">public void</span> <span class="code-method">encolar</span>(<span class="code-type">Ticket</span> ticket) {<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-type">Node</span> newNode = <span class="code-keyword">new</span> <span class="code-type">Node</span>(ticket);<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">if</span> (<span class="code-method">estaVacio</span>()) { first = last = newNode; }<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">else</span> { last.<span class="code-method">setNext</span>(newNode); last = newNode; }<br>
+                }
+            </div>
+        </section>
+
+        <!-- ==================== SLIDE 9: DESENCOLAR ==================== -->
+        <section class="slide" data-index="8">
+            <div class="animate-in slide-title">ColaLista.desencolar()</div>
+            <p class="animate-in slide-subtitle" style="font-size:0.95em; margin-bottom: 10px;">Extrae y retorna el ticket del <span class="highlight">frente</span> de la cola — Complejidad: <span class="highlight-green">O(1)</span></p>
+            <div class="animate-in" id="desencolar-demo">
+                <div class="node-container" id="desencolar-nodes">
+                    <div style="font-size:0.75em; color:#64748b; margin-right:6px;">first →</div>
+                    <div class="node-box general" id="desencolar-first"><span class="node-num">1</span><span class="node-type">GEN</span></div>
+                    <span class="node-arrow">→</span>
+                    <div class="node-box preferencial"><span class="node-num">2</span><span class="node-type">PREF</span></div>
+                    <span class="node-arrow">→</span>
+                    <div class="node-box moneda"><span class="node-num">3</span><span class="node-type">MON</span></div>
+                    <span class="node-arrow">→</span>
+                    <span class="node-null">null</span>
+                </div>
+            </div>
+            <div class="animate-in">
+                <button class="anim-btn red" onclick="animateDesencolar()">▶ Desencolar</button>
+                <button class="anim-btn" onclick="resetDesencolar()">↺ Reiniciar</button>
+            </div>
+            <div class="animate-in step-indicator" id="desencolar-step">Presiona el botón para ver la animación</div>
+            <div class="animate-in code-block" style="margin-top: 15px; font-size: 0.8em;">
+                <span class="code-keyword">public</span> <span class="code-type">Ticket</span> <span class="code-method">desencolar</span>() {<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">if</span> (<span class="code-method">estaVacio</span>()) <span class="code-keyword">return null</span>;<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-type">Ticket</span> ticket = first.<span class="code-method">getTicket</span>();<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;first = first.<span class="code-method">getNext</span>();&nbsp;&nbsp;<span class="code-comment">// Mover first al siguiente</span><br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">if</span> (first == <span class="code-keyword">null</span>) last = <span class="code-keyword">null</span>;<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">return</span> ticket;<br>
+                }
+            </div>
+        </section>
+
+        <!-- ==================== SLIDE 10: OBTENER ==================== -->
+        <section class="slide" data-index="9">
+            <div class="animate-in slide-title">ColaLista.obtener()</div>
+            <p class="animate-in slide-subtitle" style="font-size:0.95em; margin-bottom: 10px;">Busca un ticket por número <span class="highlight">sin extraerlo</span> — Complejidad: <span class="highlight-orange">O(n)</span></p>
+            <div class="animate-in" id="obtener-demo">
+                <div class="node-container" id="obtener-nodes">
+                    <div class="node-box general" id="obt-n1"><span class="node-num">1</span><span class="node-type">GEN</span></div>
+                    <span class="node-arrow">→</span>
+                    <div class="node-box preferencial" id="obt-n2"><span class="node-num">2</span><span class="node-type">PREF</span></div>
+                    <span class="node-arrow">→</span>
+                    <div class="node-box moneda" id="obt-n3"><span class="node-num">3</span><span class="node-type">MON</span></div>
+                    <span class="node-arrow">→</span>
+                    <div class="node-box general" id="obt-n4"><span class="node-num">4</span><span class="node-type">GEN</span></div>
+                    <span class="node-arrow">→</span>
+                    <span class="node-null">null</span>
+                </div>
+            </div>
+            <div class="animate-in">
+                <button class="anim-btn orange" onclick="animateObtener()">▶ Buscar Ticket #3</button>
+                <button class="anim-btn" onclick="resetObtener()">↺ Reiniciar</button>
+            </div>
+            <div class="animate-in step-indicator" id="obtener-step">Presiona el botón para ver el recorrido</div>
+            <div class="animate-in code-block" style="margin-top: 15px; font-size: 0.8em;">
+                <span class="code-keyword">public</span> <span class="code-type">Ticket</span> <span class="code-method">obtener</span>(<span class="code-keyword">int</span> numero) {<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-type">Node</span> aux = first;<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">while</span> (aux != <span class="code-keyword">null</span>) {<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">if</span> (numero == aux.<span class="code-method">getTicket</span>().<span class="code-method">getNumero</span>()) <span class="code-keyword">return</span> aux.<span class="code-method">getTicket</span>();<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;aux = aux.<span class="code-method">getNext</span>();<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;}<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">return null</span>;<br>
+                }
+            </div>
+        </section>
+
+        <!-- ==================== SLIDE 11: REMOVER ==================== -->
+        <section class="slide" data-index="10">
+            <div class="animate-in slide-title">ColaLista.remover()</div>
+            <p class="animate-in slide-subtitle" style="font-size:0.95em; margin-bottom: 10px;">Elimina un nodo arbitrario de la cola — Complejidad: <span class="highlight-orange">O(n)</span></p>
+            <div class="animate-in" id="remover-demo">
+                <div class="node-container" id="remover-nodes">
+                    <div class="node-box general" id="rem-n1"><span class="node-num">1</span><span class="node-type">GEN</span></div>
+                    <span class="node-arrow" id="rem-a1">→</span>
+                    <div class="node-box preferencial" id="rem-n2"><span class="node-num">2</span><span class="node-type">PREF</span></div>
+                    <span class="node-arrow" id="rem-a2">→</span>
+                    <div class="node-box moneda" id="rem-n3"><span class="node-num">3</span><span class="node-type">MON</span></div>
+                    <span class="node-arrow" id="rem-a3">→</span>
+                    <div class="node-box general" id="rem-n4"><span class="node-num">4</span><span class="node-type">GEN</span></div>
+                    <span class="node-arrow">→</span>
+                    <span class="node-null">null</span>
+                </div>
+            </div>
+            <div class="animate-in">
+                <button class="anim-btn red" onclick="animateRemover()">▶ Remover Ticket #2</button>
+                <button class="anim-btn" onclick="resetRemover()">↺ Reiniciar</button>
+            </div>
+            <div class="animate-in step-indicator" id="remover-step">Presiona el botón para ver la animación</div>
+            <div class="animate-in code-block" style="margin-top: 15px; font-size: 0.75em;">
+                <span class="code-keyword">public</span> <span class="code-type">Ticket</span> <span class="code-method">remover</span>(<span class="code-keyword">int</span> numero) {<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-type">Node</span> actual = first, anterior = <span class="code-keyword">null</span>;<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">while</span> (actual != <span class="code-keyword">null</span>) {<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">if</span> (actual.<span class="code-method">getTicket</span>().<span class="code-method">getNumero</span>() == numero) {<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">if</span> (anterior == <span class="code-keyword">null</span>) first = actual.<span class="code-method">getNext</span>();<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">else</span> anterior.<span class="code-method">setNext</span>(actual.<span class="code-method">getNext</span>());&nbsp;<span class="code-comment">// Saltar el nodo</span><br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">return</span> actual.<span class="code-method">getTicket</span>();<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;anterior = actual; actual = actual.<span class="code-method">getNext</span>();<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;}<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">return null</span>;<br>
+                }
+            </div>
+        </section>
+
+        <!-- ==================== SLIDE 12: SISTEMA BANCARIO ==================== -->
+        <section class="slide" data-index="11">
+            <div class="animate-in slide-title">Clase SistemaBancario</div>
+            <p class="animate-in slide-subtitle" style="font-size:1em; margin-bottom:20px;">Núcleo del sistema — Orquesta las 3 colas con reglas de prioridad</p>
+            <div class="animate-in code-block" style="margin-bottom: 20px;">
+                <span class="code-keyword">public class</span> <span class="code-type">SistemaBancario</span> {<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">private</span> <span class="code-type">ColaLista</span> <span class="code-method">general</span> = <span class="code-keyword">new</span> <span class="code-type">ColaLista</span>();<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">private</span> <span class="code-type">ColaLista</span> <span class="code-method">preferencial</span> = <span class="code-keyword">new</span> <span class="code-type">ColaLista</span>();<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">private</span> <span class="code-type">ColaLista</span> <span class="code-method">cambioMoneda</span> = <span class="code-keyword">new</span> <span class="code-type">ColaLista</span>();<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">private int</span> generadorDeNumeros;&nbsp;&nbsp;<span class="code-comment">// Secuencial, nunca retrocede</span><br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">private int</span> cantidadTotal;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-comment">// Tickets activos en el sistema</span><br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">private int</span> cantidadMaxima;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-comment">// Límite = 500</span><br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">private int</span> generalesAtendidos;&nbsp;<span class="code-comment">// Contador para regla de rotación</span><br>
+                }
+            </div>
+            <div class="animate-in" style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
+                <div style="text-align:center; padding:14px 20px; border-radius:12px; background:rgba(16,185,129,0.1); border:1px solid rgba(16,185,129,0.3); min-width:130px;">
+                    <div style="font-size:1.8em;">🟢</div>
+                    <div style="font-size:0.8em; color:#10B981; font-weight:600;">Cola General</div>
+                </div>
+                <div style="text-align:center; padding:14px 20px; border-radius:12px; background:rgba(239,68,68,0.1); border:1px solid rgba(239,68,68,0.3); min-width:130px;">
+                    <div style="font-size:1.8em;">🔴</div>
+                    <div style="font-size:0.8em; color:#EF4444; font-weight:600;">Cola Preferencial</div>
+                </div>
+                <div style="text-align:center; padding:14px 20px; border-radius:12px; background:rgba(245,158,11,0.1); border:1px solid rgba(245,158,11,0.3); min-width:130px;">
+                    <div style="font-size:1.8em;">🟡</div>
+                    <div style="font-size:0.8em; color:#F59E0B; font-weight:600;">Cola Moneda</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== SLIDE 13: REGISTRAR ==================== -->
+        <section class="slide" data-index="12">
+            <div class="animate-in slide-title">SistemaBancario.registrar()</div>
+            <p class="animate-in slide-subtitle" style="font-size:0.95em; margin-bottom:15px;">Crea un ticket y lo encola en la cola correspondiente — <span class="highlight-green">O(1)</span></p>
+            <div class="animate-in flow-container" id="registrar-flow">
+                <div class="flow-box action-general" id="reg-step1" style="opacity:0.4;">cantidadTotal &lt; 500? ✅</div>
+                <div class="flow-arrow">▼</div>
+                <div class="flow-box action-general" id="reg-step2" style="opacity:0.4;">generadorDeNumeros++ → cantidadTotal++</div>
+                <div class="flow-arrow">▼</div>
+                <div class="flow-box decision" id="reg-step3" style="opacity:0.4;">¿Tipo de Ticket?</div>
+                <div style="display:flex; gap:15px; margin-top:5px;">
+                    <div class="flow-box action-pref" id="reg-pref" style="opacity:0.4; min-width:160px;">🔴 preferencial.encolar()</div>
+                    <div class="flow-box action-general" id="reg-gen" style="opacity:0.4; min-width:160px;">🟢 general.encolar()</div>
+                    <div class="flow-box action-moneda" id="reg-mon" style="opacity:0.4; min-width:160px;">🟡 cambioMoneda.encolar()</div>
+                </div>
+            </div>
+            <div class="animate-in">
+                <button class="anim-btn green" onclick="animateRegistrar()">▶ Animar flujo</button>
+                <button class="anim-btn" onclick="resetRegistrar()">↺ Reiniciar</button>
+            </div>
+            <div class="animate-in step-indicator" id="registrar-step">Presiona para ver el flujo paso a paso</div>
+        </section>
+
+        <!-- ==================== SLIDE 14: ATENDER ==================== -->
+        <section class="slide" data-index="13">
+            <div class="animate-in slide-title">SistemaBancario.atender()</div>
+            <p class="animate-in slide-subtitle" style="font-size:0.95em; margin-bottom:10px;">Reglas de prioridad para decidir quién es el próximo — <span class="highlight-green">O(1)</span></p>
+            <div class="animate-in flow-container" id="atender-flow">
+                <div class="flow-box decision" id="at-step1" style="opacity:0.4;">¿Hay Preferenciales?</div>
+                <div style="display:flex; gap:30px; align-items:flex-start;">
+                    <div style="text-align:center;">
+                        <div class="flow-arrow">SÍ ▼</div>
+                        <div class="flow-box action-pref" id="at-pref" style="opacity:0.4;">Desencolar 🔴 PREFERENCIAL</div>
+                    </div>
+                    <div style="text-align:center;">
+                        <div class="flow-arrow">NO ▼</div>
+                        <div class="flow-box decision" id="at-step2" style="opacity:0.4;">¿Generales atendidos ≥ 2<br>Y hay Moneda?</div>
+                    </div>
+                </div>
+                <div style="display:flex; gap:30px; align-items:flex-start; margin-left: 180px;">
+                    <div style="text-align:center;">
+                        <div class="flow-arrow">SÍ ▼</div>
+                        <div class="flow-box action-moneda" id="at-mon" style="opacity:0.4;">Desencolar 🟡 MONEDA<br><span style="font-size:0.8em;">Reiniciar contador a 0</span></div>
+                    </div>
+                    <div style="text-align:center;">
+                        <div class="flow-arrow">NO ▼</div>
+                        <div class="flow-box action-general" id="at-gen" style="opacity:0.4;">Desencolar 🟢 GENERAL<br><span style="font-size:0.8em;">generalesAtendidos++</span></div>
+                    </div>
+                </div>
+            </div>
+            <div class="animate-in">
+                <button class="anim-btn green" onclick="animateAtender()">▶ Animar flujo</button>
+                <button class="anim-btn" onclick="resetAtender()">↺ Reiniciar</button>
+            </div>
+            <div class="animate-in step-indicator" id="atender-step">Presiona para ver las reglas de prioridad</div>
+        </section>
+
+        <!-- ==================== SLIDE 15: MOSTRAR ==================== -->
+        <section class="slide" data-index="14">
+            <div class="animate-in slide-title">SistemaBancario.mostrar()</div>
+            <p class="animate-in slide-subtitle" style="font-size:0.95em; margin-bottom:10px;">Algoritmo de Mezcla Ordenada — Imprime todos los tickets en <span class="highlight">orden de llegada</span></p>
+            <div class="animate-in glass-card" style="max-width:800px; padding: 20px;">
+                <p style="font-size:0.9em; color:#cbd5e1; line-height: 1.7;">Los tickets están distribuidos en <strong>3 colas separadas</strong>, pero cada cola está internamente ordenada por número. El algoritmo mantiene <span class="highlight">3 punteros auxiliares</span> (uno por cola), compara los tickets al frente de cada puntero, imprime el de menor número y avanza ese puntero. Similar al paso de <strong>mezcla (merge)</strong> de MergeSort.</p>
+            </div>
+            <div class="animate-in" style="margin-top:15px;">
+                <div style="display:flex; gap:30px; justify-content:center; flex-wrap:wrap;">
+                    <div style="text-align:center;">
+                        <div style="font-size:0.75em; color:#10B981; margin-bottom:5px;">Cola General</div>
+                        <div style="display:flex; gap:4px;">
+                            <div class="node-box general" style="padding:6px 10px;"><span class="node-num" style="font-size:1em;">1</span></div>
+                            <span class="node-arrow" style="font-size:1em;">→</span>
+                            <div class="node-box general" style="padding:6px 10px;"><span class="node-num" style="font-size:1em;">4</span></div>
+                        </div>
+                    </div>
+                    <div style="text-align:center;">
+                        <div style="font-size:0.75em; color:#EF4444; margin-bottom:5px;">Cola Preferencial</div>
+                        <div style="display:flex; gap:4px;">
+                            <div class="node-box preferencial" style="padding:6px 10px;"><span class="node-num" style="font-size:1em;">2</span></div>
+                            <span class="node-arrow" style="font-size:1em;">→</span>
+                            <div class="node-box preferencial" style="padding:6px 10px;"><span class="node-num" style="font-size:1em;">5</span></div>
+                        </div>
+                    </div>
+                    <div style="text-align:center;">
+                        <div style="font-size:0.75em; color:#F59E0B; margin-bottom:5px;">Cola Moneda</div>
+                        <div style="display:flex; gap:4px;">
+                            <div class="node-box moneda" style="padding:6px 10px;"><span class="node-num" style="font-size:1em;">3</span></div>
+                        </div>
+                    </div>
+                </div>
+                <div style="text-align:center; margin-top: 15px;">
+                    <div style="font-size:0.75em; color:#64748b; margin-bottom:5px;">Resultado (orden de llegada):</div>
+                    <div style="font-family:'Fira Code',monospace; font-size:0.85em; color:#00D4FF;">[1, GEN] → [2, PREF] → [3, MON] → [4, GEN] → [5, PREF] → null</div>
+                </div>
+            </div>
+            <div class="animate-in" style="margin-top:15px;">
+                <p class="slide-text" style="font-size:0.85em;">Este enfoque es <span class="highlight-green">no destructivo</span>: usa punteros auxiliares sin desencolar elementos. Complejidad: <span class="highlight-orange">O(n)</span></p>
+            </div>
+        </section>
+
+        <!-- ==================== SLIDE 16: ELIMINAR ==================== -->
+        <section class="slide" data-index="15">
+            <div class="animate-in slide-title">SistemaBancario.eliminar()</div>
+            <p class="animate-in slide-subtitle" style="font-size:0.95em; margin-bottom:15px;">Busca un ticket en las 3 colas y lo remueve — <span class="highlight-orange">O(n)</span></p>
+            <div class="animate-in code-block" style="margin-bottom: 20px;">
+                <span class="code-keyword">public</span> <span class="code-type">Ticket</span> <span class="code-method">eliminar</span>(<span class="code-keyword">int</span> numero) {<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-type">Ticket</span> t;<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;t = general.<span class="code-method">remover</span>(numero);&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-comment">// Busca en General</span><br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">if</span> (t != <span class="code-keyword">null</span>) <span class="code-keyword">return</span> t;<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;t = preferencial.<span class="code-method">remover</span>(numero);&nbsp;&nbsp;&nbsp;<span class="code-comment">// Busca en Preferencial</span><br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">if</span> (t != <span class="code-keyword">null</span>) <span class="code-keyword">return</span> t;<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;t = cambioMoneda.<span class="code-method">remover</span>(numero);&nbsp;&nbsp;<span class="code-comment">// Busca en Moneda</span><br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">if</span> (t != <span class="code-keyword">null</span>) <span class="code-keyword">return</span> t;<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">return null</span>;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-comment">// No existe</span><br>
+                }
+            </div>
+            <div class="animate-in glass-card" style="max-width:700px;">
+                <h3>🔍 Estrategia de búsqueda secuencial</h3>
+                <p>Como el cliente no especifica el tipo de su ticket al retirarse, el sistema busca el número en las 3 colas en orden: General → Preferencial → Moneda. Se detiene en la primera coincidencia gracias al <code>return</code> anticipado.</p>
+            </div>
+        </section>
+
+        <!-- ==================== SLIDE 17: ÁRBOL VS COLALISTA ==================== -->
+        <section class="slide" data-index="16">
+            <div class="animate-in slide-title">¿Por qué ColaLista y no un Árbol?</div>
+            <p class="animate-in slide-subtitle" style="font-size:0.95em; margin-bottom:15px;">Comparación de complejidades temporales</p>
+            <table class="animate-in styled-table">
+                <thead>
+                    <tr><th>Operación</th><th>Árbol Balanceado (AVL/RB)</th><th>ColaLista (nuestra)</th><th>Ganador</th></tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Registrar</strong></td>
+                        <td class="loser">O(log n)</td>
+                        <td class="winner">O(1)</td>
+                        <td>✅ ColaLista</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Atender</strong></td>
+                        <td class="loser">O(log n)</td>
+                        <td class="winner">O(1)</td>
+                        <td>✅ ColaLista</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Mostrar</strong></td>
+                        <td>O(n)</td>
+                        <td>O(n)</td>
+                        <td>Empate</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Eliminar</strong></td>
+                        <td class="winner">O(log n)</td>
+                        <td class="loser">O(n)</td>
+                        <td>✅ Árbol</td>
+                    </tr>
+                </tbody>
+            </table>
+            <div class="animate-in glass-card" style="max-width:800px; margin-top:15px;">
+                <p style="font-size:0.9em;">Las operaciones <strong>más frecuentes</strong> (registrar y atender) corren en <span class="highlight-green">O(1)</span> con ColaLista vs O(log n) con un árbol. La única desventaja (eliminar) se aborda en la siguiente diapositiva.</p>
+            </div>
+        </section>
+
+        <!-- ==================== SLIDE 18: LÍMITE 500 ==================== -->
+        <section class="slide" data-index="17">
+            <div class="animate-in slide-title">El Límite de 500</div>
+            <p class="animate-in slide-subtitle" style="font-size:0.95em; margin-bottom:20px;">Por qué O(n) en eliminar no es un problema real</p>
+            <div class="animate-in cards-row">
+                <div class="glass-card" style="border-color: rgba(16, 185, 129, 0.3);">
+                    <h3 style="color:#10B981;">🏦 Realidad Operativa</h3>
+                    <p>Es extremadamente inusual que un banco presencial tenga 500 personas esperando simultáneamente. En la práctica, <code>n</code> es pequeño y la diferencia entre O(n) y O(log n) es imperceptible.</p>
+                </div>
+                <div class="glass-card" style="border-color: rgba(239, 68, 68, 0.3);">
+                    <h3 style="color:#EF4444;">🛡️ Protección contra Saturación</h3>
+                    <p>El límite de 500 actúa como medida de protección contra uso indebido o ataques que intenten colapsar el sistema registrando tickets infinitamente.</p>
+                </div>
+            </div>
+            <div class="animate-in glass-card" style="max-width:700px; margin-top:10px; border-color: rgba(139, 92, 246, 0.3);">
+                <h3 style="color:#8B5CF6;">⚙️ Límite Configurable</h3>
+                <p>El valor de <code>cantidadMaxima = 500</code> no es fijo. Puede ajustarse según las necesidades de cada implementación bancaria sin afectar la lógica del sistema.</p>
+            </div>
+            <p class="animate-in slide-text" style="font-size:0.85em; margin-top:15px;">
+                Además, la eliminación (clientes que se retiran) es una operación <span class="highlight">poco frecuente</span> comparada con registrar y atender.
+            </p>
+        </section>
+
+        <!-- ==================== SLIDE 19: SWING ==================== -->
+        <section class="slide" data-index="18">
+            <div class="animate-in slide-title">Frontend — Java Swing</div>
+            <p class="animate-in slide-subtitle" style="font-size:0.95em; margin-bottom:20px;">Capa de presentación opcional — No altera la lógica del sistema</p>
+            <div class="animate-in screenshot-container">
+                <img src="swing_ui.png" alt="Interfaz Gráfica del Sistema Bancario">
+            </div>
+            <div class="animate-in glass-card" style="max-width:700px; margin-top:20px;">
+                <h3>🧩 Captura silenciosa de System.out</h3>
+                <p style="font-size:0.85em;">Para mostrar la fila en la interfaz <strong>sin modificar</strong> el código original de <code>SistemaBancario</code>, la ventana redirige temporalmente <code>System.out</code> hacia un buffer de memoria, ejecuta <code>mostrar()</code>, captura el texto generado y lo restaura. Técnica no intrusiva.</p>
+            </div>
+        </section>
+
+        <!-- ==================== SLIDE 20: CÓMO EJECUTAR ==================== -->
+        <section class="slide" data-index="19">
+            <div class="animate-in slide-title">Cómo Ejecutar</div>
+            <div class="animate-in cards-row">
+                <div class="glass-card">
+                    <h3>💻 Desde un IDE</h3>
+                    <p>Abrir el proyecto, configurar <code>src/</code> como directorio de fuentes y ejecutar <code>Main.java</code>.</p>
+                </div>
+                <div class="glass-card">
+                    <h3>🪟 Windows</h3>
+                    <p>Doble clic en <code>run.bat</code>. El script auto-busca Java si no está en el PATH.</p>
+                </div>
+                <div class="glass-card">
+                    <h3>🐧🍎 Linux / macOS</h3>
+                    <p><code>chmod +x run.sh</code> y luego <code>./run.sh</code> desde la terminal.</p>
+                </div>
+            </div>
+            <div class="animate-in code-block" style="margin-top:20px; text-align:center;">
+                <span class="code-comment"># Compilación manual (cualquier OS)</span><br>
+                mkdir -p bin<br>
+                javac -d bin src/*.java<br>
+                java -cp bin SistemaBancario.Main
+            </div>
+            <p class="animate-in slide-text" style="margin-top:15px; font-size:0.9em;">
+                Requisito: <span class="highlight">Java JDK 8+</span> — Compatible con Windows, Linux y macOS.
+            </p>
+        </section>
+
+        <!-- ==================== SLIDE 21: CIERRE ==================== -->
+        <section class="slide" data-index="20">
+            <div class="animate-in closing-icon">🎯</div>
+            <div class="animate-in slide-title">Resumen</div>
+            <div class="animate-in" style="max-width:600px; text-align:left; margin-bottom:30px;">
+                <div style="padding:10px 0; border-bottom:1px solid rgba(255,255,255,0.06); color:#cbd5e1; font-size:1em;">
+                    ✅ <span class="highlight">ColaLista</span> ofrece O(1) en las operaciones dominantes
+                </div>
+                <div style="padding:10px 0; border-bottom:1px solid rgba(255,255,255,0.06); color:#cbd5e1; font-size:1em;">
+                    ✅ Separación de <span class="highlight-green">Ticket</span> y <span class="highlight-green">Node</span> para reutilizabilidad
+                </div>
+                <div style="padding:10px 0; border-bottom:1px solid rgba(255,255,255,0.06); color:#cbd5e1; font-size:1em;">
+                    ✅ Límite de 500 configurable neutraliza O(n) en eliminar
+                </div>
+                <div style="padding:10px 0; color:#cbd5e1; font-size:1em;">
+                    ✅ Frontend Swing <span class="highlight-violet">opcional</span> sin alterar la lógica
+                </div>
+            </div>
+            <div class="animate-in" style="font-size:2.5em; margin-bottom:15px;">❓</div>
+            <div class="animate-in slide-subtitle" style="font-size:1.3em; color:#8B5CF6; font-weight:600;">¿Preguntas?</div>
+            <div class="animate-in cover-line" style="margin-top:30px;"></div>
+            <div class="animate-in" style="margin-top:15px;">
+                <ul class="member-list" style="font-size:0.85em;">
+                    <li class="leader">Oliva Blanco Jesús Benjamín <span class="badge badge-leader">LÍDER</span></li>
+                    <li>Arnez Pocomani · Cartagena Ajuacho · Durán Cuenca</li>
+                </ul>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- NAVIGATION -->
+    <div class="nav-controls">
+        <button class="nav-btn" onclick="prevSlide()">◀</button>
+        <span class="slide-counter" id="slideCounter">1 / 21</span>
+        <button class="nav-btn" onclick="nextSlide()">▶</button>
+    </div>
+
+    <script>
+        // ========== PARTICLES ==========
+        (function createParticles() {
+            const container = document.getElementById('particles');
+            for (let i = 0; i < 15; i++) {
+                const p = document.createElement('div');
+                p.className = 'particle';
+                const size = Math.random() * 300 + 100;
+                p.style.width = size + 'px';
+                p.style.height = size + 'px';
+                p.style.left = Math.random() * 100 + '%';
+                p.style.top = Math.random() * 100 + '%';
+                p.style.animationDelay = Math.random() * 20 + 's';
+                p.style.animationDuration = (Math.random() * 20 + 15) + 's';
+                container.appendChild(p);
+            }
+        })();
+
+        // ========== SLIDE NAVIGATION ==========
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+
+        function showSlide(index) {
+            slides.forEach((s, i) => {
+                s.classList.remove('active', 'exit-left');
+                if (i < index) s.classList.add('exit-left');
+            });
+            slides[index].classList.add('active');
+            document.getElementById('slideCounter').textContent = (index + 1) + ' / ' + totalSlides;
+            document.getElementById('progressBar').style.width = ((index + 1) / totalSlides * 100) + '%';
+        }
+
+        function nextSlide() {
+            if (currentSlide < totalSlides - 1) { currentSlide++; showSlide(currentSlide); }
+        }
+
+        function prevSlide() {
+            if (currentSlide > 0) { currentSlide--; showSlide(currentSlide); }
+        }
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); nextSlide(); }
+            if (e.key === 'ArrowLeft') { e.preventDefault(); prevSlide(); }
+        });
+
+        // ========== ENCOLAR ANIMATION ==========
+        let encolarDone = false;
+        function animateEncolar() {
+            if (encolarDone) return;
+            encolarDone = true;
+            const container = document.getElementById('encolar-nodes');
+            const nullSpan = document.getElementById('encolar-null');
+            
+            document.getElementById('encolar-step').textContent = 'Paso 1: Creando nuevo Node con Ticket #4...';
+            
+            setTimeout(() => {
+                document.getElementById('encolar-step').textContent = 'Paso 2: last.setNext(newNode) — enlazando al final...';
+                nullSpan.style.display = 'none';
+                
+                const newNode = document.createElement('div');
+                newNode.className = 'node-box general new-node';
+                newNode.innerHTML = '<span class="node-num">4</span><span class="node-type">GEN</span>';
+                
+                const arrow = document.createElement('span');
+                arrow.className = 'node-arrow';
+                arrow.textContent = '→';
+                
+                const newNull = document.createElement('span');
+                newNull.className = 'node-null';
+                newNull.textContent = 'null';
+                
+                const lastLabel = container.lastElementChild;
+                container.insertBefore(arrow, lastLabel);
+                container.insertBefore(newNode, lastLabel);
+                container.insertBefore(newNull, lastLabel);
+                
+                setTimeout(() => {
+                    document.getElementById('encolar-step').textContent = 'Paso 3: last = newNode — actualizar puntero last. ¡Listo! Complejidad: O(1)';
+                }, 800);
+            }, 1000);
+        }
+
+        function resetEncolar() {
+            encolarDone = false;
+            document.getElementById('encolar-nodes').innerHTML = `
+                <div style="font-size:0.75em; color:#64748b; margin-right:6px;">first →</div>
+                <div class="node-box general"><span class="node-num">1</span><span class="node-type">GEN</span></div>
+                <span class="node-arrow">→</span>
+                <div class="node-box preferencial"><span class="node-num">2</span><span class="node-type">PREF</span></div>
+                <span class="node-arrow">→</span>
+                <div class="node-box moneda"><span class="node-num">3</span><span class="node-type">MON</span></div>
+                <span class="node-arrow" id="encolar-last-arrow">→</span>
+                <span class="node-null" id="encolar-null">null</span>
+                <div style="font-size:0.75em; color:#64748b; margin-left:6px;">← last</div>`;
+            document.getElementById('encolar-step').textContent = 'Presiona el botón para ver la animación';
+        }
+
+        // ========== DESENCOLAR ANIMATION ==========
+        let desencolarDone = false;
+        function animateDesencolar() {
+            if (desencolarDone) return;
+            desencolarDone = true;
+            const first = document.getElementById('desencolar-first');
+            
+            document.getElementById('desencolar-step').textContent = 'Paso 1: ticket = first.getTicket() — Guardamos referencia al Ticket #1...';
+            first.style.boxShadow = '0 0 20px rgba(0, 212, 255, 0.5)';
+            
+            setTimeout(() => {
+                document.getElementById('desencolar-step').textContent = 'Paso 2: first = first.getNext() — Movemos first al siguiente nodo...';
+                first.classList.add('removing');
+                setTimeout(() => {
+                    first.style.display = 'none';
+                    first.nextElementSibling.style.display = 'none';
+                    document.getElementById('desencolar-step').textContent = 'Paso 3: Retornamos Ticket #1. ¡Listo! El nodo se desenlazó. Complejidad: O(1)';
+                }, 800);
+            }, 1200);
+        }
+
+        function resetDesencolar() {
+            desencolarDone = false;
+            document.getElementById('desencolar-nodes').innerHTML = `
+                <div style="font-size:0.75em; color:#64748b; margin-right:6px;">first →</div>
+                <div class="node-box general" id="desencolar-first"><span class="node-num">1</span><span class="node-type">GEN</span></div>
+                <span class="node-arrow">→</span>
+                <div class="node-box preferencial"><span class="node-num">2</span><span class="node-type">PREF</span></div>
+                <span class="node-arrow">→</span>
+                <div class="node-box moneda"><span class="node-num">3</span><span class="node-type">MON</span></div>
+                <span class="node-arrow">→</span>
+                <span class="node-null">null</span>`;
+            document.getElementById('desencolar-step').textContent = 'Presiona el botón para ver la animación';
+        }
+
+        // ========== OBTENER ANIMATION ==========
+        let obtenerStep = 0;
+        function animateObtener() {
+            const nodes = ['obt-n1', 'obt-n2', 'obt-n3', 'obt-n4'];
+            const labels = [
+                'aux → Nodo #1: ¿1 == 3? No. Avanzamos...',
+                'aux → Nodo #2: ¿2 == 3? No. Avanzamos...',
+                'aux → Nodo #3: ¿3 == 3? ¡SÍ! Retornamos Ticket #3. Complejidad: O(n)',
+            ];
+            
+            if (obtenerStep >= 3) return;
+            
+            if (obtenerStep > 0) {
+                document.getElementById(nodes[obtenerStep - 1]).style.boxShadow = 'none';
+                document.getElementById(nodes[obtenerStep - 1]).style.opacity = '0.4';
+            }
+            
+            const node = document.getElementById(nodes[obtenerStep]);
+            node.classList.add('scanning');
+            node.style.opacity = '1';
+            document.getElementById('obtener-step').textContent = labels[obtenerStep];
+            
+            if (obtenerStep === 2) {
+                node.style.boxShadow = '0 0 25px rgba(16, 185, 129, 0.6)';
+                node.style.borderColor = '#10B981';
+            }
+            
+            obtenerStep++;
+        }
+
+        function resetObtener() {
+            obtenerStep = 0;
+            ['obt-n1', 'obt-n2', 'obt-n3', 'obt-n4'].forEach(id => {
+                const el = document.getElementById(id);
+                el.style.boxShadow = 'none';
+                el.style.opacity = '1';
+                el.style.borderColor = '';
+                el.classList.remove('scanning');
+            });
+            document.getElementById('obtener-step').textContent = 'Presiona el botón para ver el recorrido';
+        }
+
+        // ========== REMOVER ANIMATION ==========
+        let removerStep = 0;
+        function animateRemover() {
+            const steps = [
+                () => {
+                    document.getElementById('rem-n1').classList.add('scanning');
+                    document.getElementById('remover-step').textContent = 'Paso 1: actual = Nodo #1. ¿1 == 2? No. anterior = actual, avanzamos...';
+                },
+                () => {
+                    document.getElementById('rem-n1').classList.remove('scanning');
+                    document.getElementById('rem-n1').style.opacity = '0.5';
+                    document.getElementById('rem-n2').classList.add('scanning');
+                    document.getElementById('remover-step').textContent = 'Paso 2: actual = Nodo #2. ¿2 == 2? ¡SÍ! Encontrado. anterior.setNext(actual.getNext())...';
+                },
+                () => {
+                    document.getElementById('rem-n2').classList.add('removing');
+                    document.getElementById('rem-a1').style.opacity = '0';
+                    document.getElementById('rem-a2').style.opacity = '0';
+                    setTimeout(() => {
+                        document.getElementById('rem-n2').style.display = 'none';
+                        document.getElementById('rem-a1').textContent = '→';
+                        document.getElementById('rem-a1').style.opacity = '1';
+                        document.getElementById('rem-a2').style.display = 'none';
+                        document.getElementById('rem-n1').style.opacity = '1';
+                        document.getElementById('remover-step').textContent = 'Paso 3: Nodo #1 ahora apunta a Nodo #3. Ticket #2 removido. Complejidad: O(n)';
+                    }, 600);
+                }
+            ];
+            
+            if (removerStep < steps.length) { steps[removerStep](); removerStep++; }
+        }
+
+        function resetRemover() {
+            removerStep = 0;
+            document.getElementById('remover-nodes').innerHTML = `
+                <div class="node-box general" id="rem-n1"><span class="node-num">1</span><span class="node-type">GEN</span></div>
+                <span class="node-arrow" id="rem-a1">→</span>
+                <div class="node-box preferencial" id="rem-n2"><span class="node-num">2</span><span class="node-type">PREF</span></div>
+                <span class="node-arrow" id="rem-a2">→</span>
+                <div class="node-box moneda" id="rem-n3"><span class="node-num">3</span><span class="node-type">MON</span></div>
+                <span class="node-arrow" id="rem-a3">→</span>
+                <div class="node-box general" id="rem-n4"><span class="node-num">4</span><span class="node-type">GEN</span></div>
+                <span class="node-arrow">→</span>
+                <span class="node-null">null</span>`;
+            document.getElementById('remover-step').textContent = 'Presiona el botón para ver la animación';
+        }
+
+        // ========== REGISTRAR ANIMATION ==========
+        let registrarStep = 0;
+        function animateRegistrar() {
+            const steps = [
+                () => { document.getElementById('reg-step1').style.opacity = '1'; document.getElementById('reg-step1').classList.add('active-step'); document.getElementById('registrar-step').textContent = 'Verificamos que no se haya excedido el límite de 500...'; },
+                () => { document.getElementById('reg-step1').classList.remove('active-step'); document.getElementById('reg-step2').style.opacity = '1'; document.getElementById('reg-step2').classList.add('active-step'); document.getElementById('registrar-step').textContent = 'Incrementamos el generador de números y el contador total...'; },
+                () => { document.getElementById('reg-step2').classList.remove('active-step'); document.getElementById('reg-step3').style.opacity = '1'; document.getElementById('reg-step3').classList.add('active-step'); document.getElementById('registrar-step').textContent = 'Evaluamos el tipo de ticket para decidir en cuál cola encolar...'; },
+                () => { document.getElementById('reg-step3').classList.remove('active-step'); document.getElementById('reg-pref').style.opacity = '1'; document.getElementById('reg-gen').style.opacity = '1'; document.getElementById('reg-mon').style.opacity = '1'; document.getElementById('reg-gen').classList.add('active-step'); document.getElementById('registrar-step').textContent = 'El ticket se encola en la cola correspondiente. ¡Listo! O(1)'; },
+            ];
+            if (registrarStep < steps.length) { steps[registrarStep](); registrarStep++; }
+        }
+
+        function resetRegistrar() {
+            registrarStep = 0;
+            ['reg-step1','reg-step2','reg-step3','reg-pref','reg-gen','reg-mon'].forEach(id => {
+                const el = document.getElementById(id);
+                el.style.opacity = '0.4';
+                el.classList.remove('active-step');
+            });
+            document.getElementById('registrar-step').textContent = 'Presiona para ver el flujo paso a paso';
+        }
+
+        // ========== ATENDER ANIMATION ==========
+        let atenderStep = 0;
+        function animateAtender() {
+            const steps = [
+                () => { document.getElementById('at-step1').style.opacity = '1'; document.getElementById('at-step1').classList.add('active-step'); document.getElementById('atender-step').textContent = 'Pregunta 1: ¿Hay tickets preferenciales en espera?'; },
+                () => { document.getElementById('at-step1').classList.remove('active-step'); document.getElementById('at-pref').style.opacity = '1'; document.getElementById('at-pref').classList.add('active-step'); document.getElementById('atender-step').textContent = 'SI → Siempre se atiende primero al preferencial. Prioridad absoluta.'; },
+                () => { document.getElementById('at-pref').classList.remove('active-step'); document.getElementById('at-step2').style.opacity = '1'; document.getElementById('at-step2').classList.add('active-step'); document.getElementById('atender-step').textContent = 'NO → Pregunta 2: ¿Se han atendido ≥ 2 generales Y hay tickets de moneda?'; },
+                () => { document.getElementById('at-step2').classList.remove('active-step'); document.getElementById('at-mon').style.opacity = '1'; document.getElementById('at-mon').classList.add('active-step'); document.getElementById('atender-step').textContent = 'SI → Atender moneda y reiniciar contador de generales a 0.'; },
+                () => { document.getElementById('at-mon').classList.remove('active-step'); document.getElementById('at-gen').style.opacity = '1'; document.getElementById('at-gen').classList.add('active-step'); document.getElementById('atender-step').textContent = 'NO → Atender general e incrementar contador. Cuando llegue a 2, tocará moneda.'; },
+            ];
+            if (atenderStep < steps.length) { steps[atenderStep](); atenderStep++; }
+        }
+
+        function resetAtender() {
+            atenderStep = 0;
+            ['at-step1','at-step2','at-pref','at-gen','at-mon'].forEach(id => {
+                const el = document.getElementById(id);
+                el.style.opacity = '0.4';
+                el.classList.remove('active-step');
+            });
+            document.getElementById('atender-step').textContent = 'Presiona para ver las reglas de prioridad';
+        }
+
+        // Init
+        showSlide(0);
+    </script>
+</body>
+</html>
